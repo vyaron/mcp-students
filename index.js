@@ -156,6 +156,51 @@ server.registerTool(
   }
 )
 
+// RESOURCE: Expose the raw students data
+server.registerResource(
+  'students',
+  'students://all',
+  {
+    title: 'All Students',
+    de
+  },
+  async (uri) => {
+    const data = readData()
+    return {
+      contents: [
+        {
+          uri: uri.href,
+          mimeType: 'application/json',
+          text: JSON.stringify(data.students, null, 2),
+        },
+      ],
+    }
+  }
+)
+
+// PROMPT: Generate a report about a student's performance
+server.registerPrompt(
+  'student_report',
+  {
+    title: 'Student Report',
+    description: 'Write a performance report for a given student',
+    argsSchema: {
+      name: z.string().describe('The student name to report on'),
+    },
+  },
+  ({ name }) => ({
+    messages: [
+      {
+        role: 'user',
+        content: {
+          type: 'text',
+          text: `Using the students data, write a short performance report for the student named "${name}". Include their course, grade, and how they compare to the class average.`,
+        },
+      },
+    ],
+  })
+)
+
 // Start the server
 async function main() {
   const transport = new StdioServerTransport()
@@ -164,3 +209,5 @@ async function main() {
 }
 
 main().catch(console.error)
+scription: 'The complete students dataset as JSON',
+    mimeType: 'application/json',
