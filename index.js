@@ -162,7 +162,8 @@ server.registerResource(
   'students://all',
   {
     title: 'All Students',
-    de
+    description: 'The complete students dataset as JSON',
+    mimeType: 'application/json',
   },
   async (uri) => {
     const data = readData()
@@ -209,5 +210,3 @@ async function main() {
 }
 
 main().catch(console.error)
-scription: 'The complete students dataset as JSON',
-    mimeType: 'application/json',
